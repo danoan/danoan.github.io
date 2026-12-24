@@ -6,7 +6,10 @@
     to the elastica energy and we show how our iterative and dicrete process relates with the 
     curve-shortening flow. Our model can be included in an image segmentation pipeline and we 
     provide a study to evaluate its effects on the segmentation task. 
-  img: /assets/images/papers/graph-flow/graph-flow-icon.png
+  year: 2023
+  venue: Preprint, HAL
+  authors: Daniel Martins Antunes, Jacques-Olivier Lachaud, Hugues Talbot
+  img: /assets/images/papers/graph-flow/graph-flow-icon.webp
   report:  https://cel.hal.science/PREPRINT/hal-04421328v1
   slides: https://drive.google.com/file/d/1lvIwkVZtsikXcRJxrfIuCQrIhFZgi4Od/view?usp=sharing 
 
@@ -18,7 +21,10 @@
       curvature. The thesis presents an overview of continuous and discrete methods 
       and introduce four new models where we explore the use of multigrid convergent
       estimators to estimate the geometric quantities that are used as priors.  
-  img: /assets/images/papers/phd-thesis/phd-thesis-icon.png
+  year: 2020
+  venue: PhD thesis, Université Savoie Mont Blanc
+  authors: Daniel Martins Antunes
+  img: /assets/images/papers/phd-thesis/phd-thesis-icon.webp
   paper: https://tel.archives-ouvertes.fr/tel-03560490/document 
   slides: https://drive.google.com/file/d/1lvIwkVZtsikXcRJxrfIuCQrIhFZgi4Od/view?usp=sharing 
 
@@ -26,7 +32,10 @@
   webpage: /elastica-driven/
   desc: >
       Combinatorial model for image segmentation with curvature regularization.
-  img: /assets/images/papers/elastica-driven/elastica-driven-icon.png
+  year: 2021
+  venue: Journal of Mathematical Imaging and Vision
+  authors: Daniel Martins Antunes, Jacques-Olivier Lachaud, Hugues Talbot
+  img: /assets/images/papers/elastica-driven/elastica-driven-icon.webp
   paper: https://link.springer.com/article/10.1007/s10851-020-00983-4
   slides: https://slides.com/danielmartinsantunes/digital-curvature-flow-dgci2019
 
@@ -36,7 +45,10 @@
       We prove a tight bound for a local Hall's theorem for planar graphs. This 
       bound is appliable to the complexity analysis of several combinatorial 
       problems based on local search.
-  img: /assets/images/papers/local-search/local-search-icon.png
+  year: 2017
+  venue: European Symposium on Algorithms (ESA)
+  authors: Daniel Martins Antunes, Claire Mathieu, Nabil Mustafa
+  img: /assets/images/papers/local-search/local-search-icon.webp
   paper: https://hal.archives-ouvertes.fr/hal-01740357/
   slides: https://drive.google.com/open?id=0B1FfdlgQzJvkYndTczNMWjJkbTA"
 

@@ -1,74 +1,50 @@
 ---
 layout: default
-robots: noindex
 ---
+<section class="hero band">
+  <div class="intro">
+    <img class="portrait" src="{{ site.profilepic | relative_url }}" width="324" height="391" alt="Portrait of {{ site.author.name }}">
+    <h1>{{ site.author.name }}</h1>
+    <p>I'm a software engineer at <a href="https://www.soundhound.com">SoundHound</a>, working on natural language understanding.</p>
+    <p>My background is in image analysis. My PhD used geometry, mainly curvature, to help computers find the outlines of objects in images. I also build open-source tools for words, notes and language models.</p>
+    {% include social.html %}
+  </div>
+  <figure>
+    {% include flow.svg %}
+    <figcaption>Curve-shortening flow smooths any outline until it is round. My <a href="/graph-flow/">work on elastica and graph cuts</a> shows how its method relates to this flow.</figcaption>
+  </figure>
+</section>
 
-<!--<div class="main-post-list">-->
-
-  <ul id="timeline-projects" class="timeline">
-    
-    {% for project in site.data.projects %}
-
-      <li class="timeline-inverted">
-        <div class="timeline-image">
-          <img class="img-me" src="{{ project.img | prepend: site.baseurl }}" alt="">
-        </div>
-        <div class="timeline-panel">
-          <div class="timeline-heading">
-            <h4><a href="https://github.com/{{ project.gh_user }}/{{ project.repo }}" target="_blank">{{ project.name }}</a></h4>
-          </div>
-          <div class="timeline-body">
-            {% if project.desc %}
-              {{ project.desc | markdownify }}
-            {% else %}
-            <div repotext="{{ project.repo }}">
-              <span class="desc"></div>
-            </div>
-            {% endif %}
-            <div user="{{ project.gh_user }}" repo="{{ project.repo }}" class="ghbtn" style="margin-top: 10px;">
-              <div style="height: 10px;"></div>
-          </div>
-        </div>
-      </li>
-    {% endfor %}
-    <!--
-    <li class="timeline-inverted">
-      <div class="timeline-image">
-        <img class="user-image" src="{{site.baseurl}}{{ site.timeline-img }}" alt="">
-      </div>
-    </li> -->
+<section class="projects band" id="projects">
+  <h2>Projects</h2>
+  {% assign featured = site.data.projects | where: "featured", true %}
+  <ul class="featured">
+    {% for project in featured %}{% include project.html project=project %}{% endfor %}
   </ul>
-
-  <ul id="timeline-papers" class="timeline">
-    {% for paper in site.data.papers %}
-
-      <li class="timeline-inverted">
-        <div class="timeline-image">
-          <img class="img-me" src="{{ paper.img | prepend: site.baseurl }}" alt="">
-        </div>
-        <div class="timeline-panel">
-          <div class="timeline-heading">
-              <h4><a href="{{ paper.webpage }}" target="_blank">{{ paper.title }}</a></h4>
-          </div>
-          <div class="timeline-body">
-            {% if paper.desc %}
-              {{ paper.desc | markdownify }}
-            {% endif %}
-            <ul class="paper-links">
-                {% if paper.paper %}<li><a href="{{paper.paper}}">Paper</a></li>{% endif %}
-                {% if paper.report %}<li><a href="{{paper.report}}">Report</a></li>{% endif %}
-                {% if paper.slides %}<li><a href="{{paper.slides}}">Slides</a></li>{% endif %}
-            </ul>
-          </div>
-        </div>
-      </li>
-    {% endfor %}
-    <!--
-    <li class="timeline-inverted">
-      <div class="timeline-image">
-        <img class="user-image" src="{{site.baseurl}}{{ site.timeline-img }}" alt="">
-      </div>
-    </li> -->
+  <ul class="more">
+    {% for project in site.data.projects %}{% unless project.featured %}{% include project.html project=project %}{% endunless %}{% endfor %}
   </ul>
-<!--</div>-->
+</section>
 
+<section class="papers band" id="papers">
+  <h2>Papers</h2>
+  <ol>
+    {% assign papers = site.data.papers | sort: "year" | reverse %}
+    {% for paper in papers %}
+    <li>
+      <span class="year">{{ paper.year }}</span>
+      <div class="text">
+        <h3><a href="{{ paper.webpage }}">{{ paper.title | strip }}</a></h3>
+        <p class="meta">{{ paper.authors }}<br>{{ paper.venue }}</p>
+        {{ paper.desc | markdownify }}
+        <p class="links">
+          {% if paper.paper %}<a href="{{ paper.paper }}">Paper</a>{% endif %}
+          {% if paper.report %}<a href="{{ paper.report }}">Report</a>{% endif %}
+          {% if paper.slides %}<a href="{{ paper.slides }}">Slides</a>{% endif %}
+        </p>
+      </div>
+      <div class="logo"><img src="{{ paper.img | relative_url }}" alt="" loading="lazy"></div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

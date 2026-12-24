@@ -1,41 +1,64 @@
 # projects section data
+# featured: true shows the project as a large card at the top
 - name: llm-assistant
   gh_user: danoan
   repo: llm-assistant
-  img: https://repository-images.githubusercontent.com/803172420/4ee38eda-d688-4ba7-974b-dffdc83dae41
+  img: /assets/images/projects/llm-assistant.webp
+  desc: Collection of tools to work with LLMs.
+  lang: Python
+  docs: https://danoan.github.io/llm-assistant/
+  featured: true
 
 - name: word-def
   gh_user: danoan
   repo: word-def
-  img: https://repository-images.githubusercontent.com/749101558/4ee7b958-6801-41e2-807a-8e4b3e67bec2
+  img: /assets/images/projects/word-def.webp
+  desc: Extensible dictionary library and application.
+  lang: Python
+  docs: https://danoan.github.io/word-def/
+  featured: true
 
 - name: Character and Improvisation Theme Generator
   gh_user: danoan
   repo: perchance-tools
-  img: https://repository-images.githubusercontent.com/787870538/6eebae8b-78c0-4d76-9587-2a2de069b782
+  img: /assets/images/projects/perchance-tools.webp
+  desc: Collection of tools to help with the creation of perchance data structures.
+  lang: Python
+  docs: https://danoan.github.io/perchance-tools/
 
 - name: journal-manager
   gh_user: danoan
   repo: journal-manager
-  img: https://repository-images.githubusercontent.com/583729471/cf5ebc25-cb64-410a-a152-d709889d0e07
+  img: /assets/images/projects/journal-manager.webp
+  desc: Organize MkDocs journals with ease, fostering focused learning one topic at a time.
+  lang: Python
+  docs: https://danoan.github.io/journal-manager/
 
 - name: quick-notes
   gh_user: danoan
   repo: quick-notes
-  img: https://repository-images.githubusercontent.com/583750698/b87761be-54e9-4beb-9e0b-494023a5ba6f
+  img: /assets/images/projects/quick-notes.webp
+  desc: Markdown dialect with support to metadata and toml serialization.
+  lang: Python
 
 - name: word-detective
   gh_user: danoan
   repo: word-detective
-  img: https://repository-images.githubusercontent.com/405606549/d72bd6a9-cf80-4eee-bf63-112963ad072e 
+  img: /assets/images/projects/word-detective.webp
+  desc: Word game which the goal is to find the words formed by seven letters.
+  lang: C++
 
 - name: Shape Evolution and Image Segmentation via Elastica Regularization 
   gh_user: danoan
   repo: graph-flow
-  img: https://repository-images.githubusercontent.com/238442257/d0d85d80-761a-11eb-9c69-dea55a447b29
+  img: /assets/images/projects/graph-flow.webp
+  desc: Shape optimization and contour enhancement with elastica regularization and graph-cut based model.
+  lang: C++
+  featured: true
 
 - name: Multiple Type Lazy Combinations in C++
   gh_user: danoan
   repo: magLac
-  img: https://repository-images.githubusercontent.com/182939697/8ec3a780-ad65-11e9-917b-dcc66896830a 
-
+  img: /assets/images/projects/magLac.webp
+  desc: Create combinations of multiple types and lazy iteration using multiple threads.
+  lang: C++

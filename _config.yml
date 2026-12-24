@@ -1,12 +1,10 @@
 # Site settings
 title: Daniel Martins Antunes
-description: 'Business Card Page'
-url: 'https://danoan.github.com'
+description: 'Software engineer in natural language understanding, with a PhD in image analysis. Projects and papers.'
+url: 'https://danoan.github.io'
 baseurl: ''
 profilepic: '/assets/images/avatar-2.jpg'
-bkimage: '/assets/images/bg-high.jpg'
 # google_analytics: UA-XXXXXX-X
-# font_awesome: '342aeb5614.js'
 
 author:
   name: 'Daniel Martins Antunes'
@@ -21,10 +19,6 @@ author:
 destination: _site
 markdown: kramdown
 highlighter: rouge
-
-sass:
-    sass_dir: _sass
-    style: compressed
 
 kramdown:
   # use Github Flavored Markdown

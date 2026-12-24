@@ -1,0 +1,9 @@
+{% assign p = include.project %}{% capture repo %}https://github.com/{{ p.gh_user }}/{{ p.repo }}{% endcapture %}
+<li>
+  <div class="logo"><img src="{{ p.img | relative_url }}" alt="" loading="lazy"></div>
+  <div class="text">
+    <h3><a href="{{ repo }}">{{ p.name }}</a></h3>
+    <p>{{ p.desc }}</p>
+    <p class="meta"><span>{{ p.lang }}</span>{% if p.docs %} <a href="{{ p.docs }}" aria-label="Documentation for {{ p.name }}">Documentation</a>{% endif %}</p>
+  </div>
+</li>
