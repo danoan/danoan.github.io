@@ -1,145 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Parameter tuning report</title>
-
-    <link rel="stylesheet" type="text/css" href="report.css"></link>
-    <script type="text/javascript" src="data.js"></script>
-    <script type="text/javascript" src="report.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph-flow parameters · Daniel Martins Antunes</title>
+  <meta name="description" content="See how each parameter of graph-flow changes the segmentation of an image, with 3,448 combinations.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://danoan.github.io/content/papers/graph-flow/reports/parameter-tuning/">
+  <link rel="icon" href="../../../../../assets/images/favicons/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../../../../../assets/css/main.css">
+  <link rel="stylesheet" href="report.css">
 </head>
 <body>
-    <h1>Parameter tuning report</h1>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="band">
+    <a class="name" href="/">Daniel Martins Antunes</a>
+    <nav aria-label="Main">
+      <a href="/graph-flow/">Graph-flow</a>
+      <a href="/#papers">Papers</a>
+    </nav>
+  </header>
 
-<div class="table">
-<div class="row">
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Radius</li>
-                
-                    <li class="button" onclick="select(this)" path="radius_5" type="radius">5</li>
-                
-                    <li class="button" onclick="select(this)" path="radius_9" type="radius">9</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Opt Band</li>
-                
-                    <li class="button" onclick="select(this)" path="opt_band_1" type="opt_band">1</li>
-                
-                    <li class="button" onclick="select(this)" path="opt_band_2" type="opt_band">2</li>
-                
-                    <li class="button" onclick="select(this)" path="opt_band_5" type="opt_band">5</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Neigh Size</li>
-                
-                    <li class="button" onclick="select(this)" path="neigh_size_2" type="neigh_size">2</li>
-                
-                    <li class="button" onclick="select(this)" path="neigh_size_4" type="neigh_size">4</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Length Penalization</li>
-                
-                    <li class="button" onclick="select(this)" path="len_pen_0.00000" type="lenght_pen">0</li>
-                
-                    <li class="button" onclick="select(this)" path="len_pen_0.00100" type="lenght_pen">0.001</li>
-                
-                    <li class="button" onclick="select(this)" path="len_pen_0.01000" type="lenght_pen">0.01</li>
-                
-                    <li class="button" onclick="select(this)" path="len_pen_0.10000" type="lenght_pen">0.1</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Data Term Graph</li>
-                
-                    <li class="button" onclick="select(this)" path="data_term_graph0.00000" type="data_term_graph">0</li>
-                
-                    <li class="button" onclick="select(this)" path="data_term_graph1.00000" type="data_term_graph">1</li>
-                
-                    <li class="button" onclick="select(this)" path="data_term_graph5.00000" type="data_term_graph">5</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Data Term Validation</li>
-                
-                    <li class="button" onclick="select(this)" path="data_term_validation0.00000" type="data_term_validation">0</li>
-                
-                    <li class="button" onclick="select(this)" path="data_term_validation1.00000" type="data_term_validation">1</li>
-                
-                    <li class="button" onclick="select(this)" path="data_term_validation5.00000" type="data_term_validation">5</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Curvature Graph</li>
-                
-                    <li class="button" onclick="select(this)" path="curvature_graph0.00000" type="curvature_graph">0</li>
-                
-                    <li class="button" onclick="select(this)" path="curvature_graph1.00000" type="curvature_graph">1</li>
-                
-                    <li class="button" onclick="select(this)" path="curvature_graph5.00000" type="curvature_graph">5</li>
-                
-            </ul>
-        </div>
-    
-        <div class="collumn" menu>
-            <ul>
-                <li class="header">Curvature Validation</li>
-                
-                    <li class="button" onclick="select(this)" path="curvature_validation0.00000" type="curvature_validation">0</li>
-                
-                    <li class="button" onclick="select(this)" path="curvature_validation1.00000" type="curvature_validation">1</li>
-                
-                    <li class="button" onclick="select(this)" path="curvature_validation5.00000" type="curvature_validation">5</li>
-                
-            </ul>
-        </div>
-    
-</div>
-</div>
+  <main id="main">
+    <section class="opening band">
+      <h1>What each <span>graph-flow</span> parameter does</h1>
+      <p>Graph-flow smooths the outline of a segmentation. Change its eight parameters and see the result on the same image, already computed for 3,448 combinations.</p>
+    </section>
 
-<div class="display">
-    <div class="display-1 full active">
-
-        <div class="seeds">
-            <img src="seeds.png" /><br>
-            Input seeds
+    <section class="explorer band" aria-label="Parameters and result">
+      <noscript><p>This page needs JavaScript.</p></noscript>
+      <div class="view">
+        <div class="stage" id="stage">
+          <div class="layer"><img id="back" src="gc-seg.png" alt=""></div>
+          <div class="layer front"><img id="front" alt="Segmentation corrected by graph-flow"></div>
+          <div class="handle"></div>
+          <span class="tag left" id="back-name"></span>
+          <span class="tag right">graph-flow</span>
+          <input type="range" id="cut" min="0" max="100" step="0.5" value="50" aria-label="Position of the cut between the two images">
         </div>
-
-        <div class="grabcut-seg">
-            <img src="gc-seg.png" /><br>
-            Grabcut segmentation
+        <fieldset class="against" id="against">
+          <legend>Compare with</legend>
+          <label><input type="radio" name="against" value="gc-seg.png" checked> GrabCut</label>
+          <label><input type="radio" name="against" value="seeds.png"> Seeds</label>
+        </fieldset>
+      </div>
+      <div class="controls">
+        <div class="examples">
+          <h2>Examples</h2>
+          <div id="examples"></div>
         </div>
+        <form id="parameters"></form>
+        <p class="meta" id="same" role="status"></p>
+      </div>
+    </section>
 
-        <div class="corrected-seg">
-            <img src="invalid.png" onclick="open_src(this)" onerror="this.src='invalid.png'" /><br>
-            Contour correction via graph-flow
+    <section class="effect band">
+      <div class="title">
+        <h2>One parameter at a time</h2>
+        <label>Parameter <select id="varied"></select></label>
+      </div>
+      <p>Only this parameter changes. The others keep the values chosen above. Click an image to use its value.</p>
+      <ul id="strip"></ul>
+    </section>
+
+    <section class="method band">
+      <h2>Method</h2>
+      <div class="columns">
+        <div>
+          <p>GrabCut computes a first segmentation from the seeds drawn on the image. Graph-flow then corrects its outline in steps. Each step has two parts:</p>
+          <ol>
+            <li><strong>Propose.</strong> The current shape is eroded and dilated by different amounts. A graph cut improves each of these shapes.</li>
+            <li><strong>Choose.</strong> The proposed shape with the lowest energy is kept for the next step.</li>
+          </ol>
         </div>
-    </div>
+        <div>
+          <p>Each part has its own weights. The data weights keep the outline close to the image colors, and the curvature weights make it smooth.</p>
+          <p>Some values are disabled because they have no result with the others you chose. Most often, this is because both weights of the first part would be 0.</p>
+          <ul class="links">
+            <li><a href="https://hal.science/hal-04421328">Pre-print</a></li>
+            <li><a href="https://github.com/danoan/graph-flow">Code</a></li>
+            <li><a href="../coco-experiment/">Results on COCO images</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-</div>
-
+  <script src="data.js"></script>
+  <script src="report.js"></script>
 </body>
 </html>
