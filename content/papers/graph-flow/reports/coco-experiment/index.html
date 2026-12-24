@@ -58,7 +58,7 @@
         <h2>Scores</h2>
         <p>Each dot is an image. Above the diagonal, graph-flow matches the annotation better than GrabCut. Click a dot to see the image.</p>
         <p>The score is the mean of precision (how much of the segmentation belongs to the object) and recall (how much of the object is covered). It is measured against the annotation that matches best.</p>
-        <p>With smoothing only, ignoring the image colors, the mean score of graph-flow drops to 0.846.</p>
+        <p>With smoothing only, ignoring the image colors, the mean score of graph-flow drops to 0.845.</p>
       </div>
       <figure id="chart"></figure>
     </section>
@@ -70,7 +70,7 @@
           <p>Foreground and background seeds were drawn by hand on each image. GrabCut computes a first segmentation from them, and graph-flow corrects its outline. All images use the same parameters, although small objects are better segmented with a smaller radius.</p>
           <p>The results were computed with <a href="https://github.com/danoan/graph-flow">graph-flow</a> v0.2.10.</p>
           <ul class="links">
-            <li><a href="https://cel.hal.science/PREPRINT/hal-04421328v1">Paper</a></li>
+            <li><a href="https://hal.science/hal-04421328">Pre-print</a></li>
             <li><a href="https://github.com/danoan/graph-flow">Code</a></li>
             <li><a href="data/precision-recall-metrics.csv">Scores (CSV)</a></li>
             <li><a href="data/correction-report.csv">Outlines (CSV)</a></li>
