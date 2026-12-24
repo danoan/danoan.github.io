@@ -39,7 +39,8 @@ layout: default
         {{ paper.desc | markdownify }}
         <p class="links">
           {% if paper.paper %}<a href="{{ paper.paper }}">Paper</a>{% endif %}
-          {% if paper.report %}<a href="{{ paper.report }}">Report</a>{% endif %}
+          {% if paper.thesis %}<a href="{{ paper.thesis }}">Thesis</a>{% endif %}
+          {% if paper.preprint %}<a href="{{ paper.preprint }}">Pre-print</a>{% endif %}
           {% if paper.slides %}<a href="{{ paper.slides }}">Slides</a>{% endif %}
         </p>
       </div>
