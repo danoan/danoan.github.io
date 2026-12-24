@@ -1,5 +1,18 @@
 # projects section data
 # featured: true shows the project as a large card at the top
+- name: faces-rec
+  gh_user: danoan
+  repo: faces-rec
+  img: /assets/images/projects/faces-rec.svg
+  desc: Finds the faces in a photo and tells whose they are, with two classical methods written from scratch. Includes two interactive lessons for high-school students.
+  lang: C++ and Python
+  docs: https://danoan.github.io/faces-rec/
+  lessons:
+    - name: How does a computer find a face?
+      url: https://danoan.github.io/faces-rec/detection/lesson/
+    - name: How does a computer know whose face it is?
+      url: https://danoan.github.io/faces-rec/recognition/lesson/
+
 - name: llm-assistant
   gh_user: danoan
   repo: llm-assistant

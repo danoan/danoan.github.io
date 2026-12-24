@@ -30,7 +30,7 @@
 
 /* Base */
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -94,7 +94,6 @@ figcaption { margin-top: 1rem; max-width: 34em; color: var(--muted); font-size: 
   .flow path { animation: flow 1.6s calc(var(--i) * 0.14s) ease-out; }
   @keyframes flow { 30% { stroke-width: 5; } }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Projects */
 .projects { background: var(--wash); }
@@ -106,10 +105,12 @@ figcaption { margin-top: 1rem; max-width: 34em; color: var(--muted); font-size: 
 .featured .logo img { width: 100%; height: 10rem; }
 .featured h3 { font-size: 1.4rem; }
 .more { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
-.more li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.more > li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 .more .logo { height: 5rem; padding: 0.6rem; }
 .more .logo img { width: 100%; height: 3.8rem; }
 .projects .text p { margin-top: 0.4rem; }
+.lessons { margin-top: 0.4rem; font-size: 0.9375rem; }
+.lessons li + li { margin-top: 0.25rem; }
 .projects .meta { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 
 /* Papers */
@@ -137,7 +138,7 @@ footer p { margin-top: 2.5rem; font-size: 0.9375rem; }
 @media (max-width: 52rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .featured { grid-template-columns: minmax(0, 1fr); }
-  .featured li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.25rem; align-items: start; }
+  .featured > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.25rem; align-items: start; }
   .featured .logo { height: 9rem; margin: 0; padding: 1rem; }
   .featured .logo img { height: 7rem; }
   .papers li { grid-template-columns: minmax(0, 1fr); }

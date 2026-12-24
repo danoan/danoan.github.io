@@ -4,6 +4,9 @@
   <div class="text">
     <h3><a href="{{ repo }}">{{ p.name }}</a></h3>
     <p>{{ p.desc }}</p>
+    {% if p.lessons %}<ul class="lessons" aria-label="Lessons">
+      {% for lesson in p.lessons %}<li><a href="{{ lesson.url }}">{{ lesson.name }}</a></li>
+      {% endfor %}</ul>{% endif %}
     <p class="meta"><span>{{ p.lang }}</span>{% if p.docs %} <a href="{{ p.docs }}" aria-label="Documentation for {{ p.name }}">Documentation</a>{% endif %}</p>
   </div>
 </li>
