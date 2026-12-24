@@ -1,5 +1,3 @@
-var basePath;
-
 function build_path()
 {
     var r=document.getElementsByClassName("row")[0];
@@ -51,9 +49,11 @@ function get_active_subdisplay(display_class)
 
 function load_figure()
 {
-    var relPath=build_path();
+    // radius_5/opt_band_1/.../ -> "5 1 ...", as in data.js
+    var parameters = build_path().match(/[0-9.]+(?=\/)/g).map(Number).join(" ");
+    var image = IMAGES[parameters];
 
-    var corrected_seg_img = basePath.concat("/",relPath,"corrected-seg.png");
+    var corrected_seg_img = image ? "images/".concat(image,".webp") : "invalid.png";
     var corrected_seg = get_active_subdisplay("corrected-seg");
     corrected_seg.children[0].setAttribute("src",corrected_seg_img);
 }
@@ -106,10 +106,6 @@ function open_src(el)
 
 function init()
 {
-
-    basePath=window.location.toString();
-    basePath=basePath.substring(0, basePath.lastIndexOf("/") );
-
     default_buttons();
     load_figure();
     document.body.style.visibility="visible";
