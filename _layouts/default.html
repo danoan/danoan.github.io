@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   {% include head.html %}
-
   <body>
-    {% include header.html %}
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="band">
+      <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav aria-label="Main">
+        <a href="{{ '/' | relative_url }}#projects">Projects</a>
+        <a href="{{ '/' | relative_url }}#papers">Papers</a>
+      </nav>
+    </header>
 
-    <div class="content-wrapper">
-      <div class="content-wrapper__inner">
-        {{ content }}
+    <main id="main">
+      {{ content }}
+    </main>
 
-    
+    {% include footer.html %}
 
-
-      </div>
-
-      {% include footer.html %}
-    </div>
-
-    <script async src="//static.getclicky.com/101269001.js"></script>
-    <noscript><p><img alt="Clicky" width="1" height="1" src="//in.getclicky.com/101269001ns.gif" /></p></noscript>
+    <script async src="https://static.getclicky.com/101269001.js"></script>
+    <noscript><img alt="" width="1" height="1" src="https://in.getclicky.com/101269001ns.gif"></noscript>
   </body>
 </html>
