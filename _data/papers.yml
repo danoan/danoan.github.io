@@ -3,7 +3,7 @@
   webpage: /graph-flow/
   desc: > 
     We propose a graph cut model to optimize bidimensional shapes with respect
-    to the elastica energy and we show how our iterative and dicrete process relates with the 
+    to the elastica energy and we show how our iterative and discrete process relates with the 
     curve-shortening flow. Our model can be included in an image segmentation pipeline and we 
     provide a study to evaluate its effects on the segmentation task. 
   year: 2023
@@ -17,9 +17,9 @@
 - title: Geometric Constraints and Variational Approaches to Image Analysis (PhD Thesis) 
   webpage: https://tel.archives-ouvertes.fr/tel-03560490/
   desc: >
-      The thesis investigate image analysis methods based on geometric priors, mainly
+      The thesis investigates image analysis methods based on geometric priors, mainly
       curvature. The thesis presents an overview of continuous and discrete methods 
-      and introduce four new models where we explore the use of multigrid convergent
+      and introduces four new models where we explore the use of multigrid convergent
       estimators to estimate the geometric quantities that are used as priors.  
   year: 2020
   venue: PhD thesis, Université Savoie Mont Blanc
@@ -43,7 +43,7 @@
   webpage: /local-search/
   desc: >
       We prove a tight bound for a local Hall's theorem for planar graphs. This 
-      bound is appliable to the complexity analysis of several combinatorial 
+      bound is applicable to the complexity analysis of several combinatorial 
       problems based on local search.
   year: 2017
   venue: European Symposium on Algorithms (ESA)
