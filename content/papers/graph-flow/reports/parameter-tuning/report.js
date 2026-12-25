@@ -1,120 +1,131 @@
-var basePath;
+"use strict";
 
-function build_path()
-{
-    var r=document.getElementsByClassName("row")[0];
-    var l=r.children.length;
-    var relPath="";
-    for(var i=0;i<l;i++)
-    {
-        var c=r.children[i];
-        var buttons=c.children[0].children;
-        for(var j=0;j<buttons.length;j++)
-        {
-            if(buttons[j].classList.contains("selected"))
-            {
-                if( buttons[j].hasAttribute("path") )
-                {
-                    relPath = relPath.concat(buttons[j].getAttribute("path"), "/");
-                }
-            }
-        }
-    }
+const $ = (id) => document.getElementById(id);
 
-    return relPath;
+// In the order of the keys of IMAGES (data.js)
+const PARAMETERS = [
+  { name: "Radius", group: "Step", values: ["5", "9"], about: "Disk used to measure the curvature" },
+  { name: "Optimization band", group: "Step", values: ["1", "2", "5"], about: "How far from the outline a step can change the shape" },
+  { name: "Neighborhood size", group: "Step", values: ["2", "4"], about: "Largest erosion and dilation tried in each step" },
+  { name: "Length weight", group: "Choose", values: ["0", "0.001", "0.01", "0.1"], about: "Prefers shorter outlines" },
+  { name: "Data weight", group: "Propose", values: ["0", "1", "5"], about: "Keeps the proposed shapes close to the image colors" },
+  { name: "Data weight", group: "Choose", values: ["0", "1", "5"], about: "Prefers shapes close to the image colors" },
+  { name: "Curvature weight", group: "Propose", values: ["0", "1", "5"], about: "Makes the proposed shapes smooth" },
+  { name: "Curvature weight", group: "Choose", values: ["0", "1", "5"], about: "Prefers smooth outlines" },
+];
+const GROUPS = { Step: "Distances in pixels", Propose: "Weights to propose shapes", Choose: "Weights to choose the best shape" };
+const EXAMPLES = [
+  ["Balanced", "5 5 2 0.001 1 1 1 1"],
+  ["Little smoothing", "5 2 2 0 0 0 1 0"],
+  ["Smoothing only", "5 2 2 0.001 0 0 1 1"],
+  ["Too smooth", "9 5 4 0 0 0 5 5"],
+  ["Collapsed", "5 5 2 0.1 0 0 1 1"],
+];
+
+const uses = new Map(); // number of combinations with each image
+for (const image of Object.values(IMAGES)) uses.set(image, (uses.get(image) || 0) + 1);
+
+let current = EXAMPLES[0][1].split(" ");
+let varied = 1; // parameter shown in the strip
+
+const imageOf = (values) => IMAGES[values.join(" ")];
+const file = (image) => `images/${image}.webp`;
+const withValue = (i, value) => current.map((v, j) => (j === i ? value : v));
+
+function element(tag, properties = {}, ...children) {
+  const e = Object.assign(document.createElement(tag), properties);
+  e.append(...children);
+  return e;
 }
 
-function get_current_display()
-{
-    var display = document.getElementsByClassName("display")[0];
-    for(var i=0;i<display.children.length;++i)
-    {
-        if(display.children[i].classList.contains("active"))
-        {
-            return display.children[i];
-        }
-    }
+/* Controls */
+
+const inputs = PARAMETERS.map((p, i) => p.values.map((value) =>
+  element("input", { type: "radio", name: `p${i}`, value, onchange: () => { varied = i; choose(withValue(i, value)); } })));
+
+for (const [group, title] of Object.entries(GROUPS)) {
+  const section = element("div", { className: "group" }, element("h2", { textContent: title }));
+  PARAMETERS.forEach((p, i) => {
+    if (p.group !== group) return;
+    const values = element("div", { className: "values" },
+      ...inputs[i].map((input) => element("label", {}, input, element("span", { textContent: input.value }))));
+    values.setAttribute("role", "radiogroup");
+    values.setAttribute("aria-label", `${p.name}, ${title.toLowerCase()}`);
+    section.append(element("div", { className: "parameter" },
+      element("div", {}, element("span", { className: "name", textContent: p.name }), element("span", { className: "meta", textContent: p.about })),
+      values));
+  });
+  $("parameters").append(section);
 }
 
-function get_active_subdisplay(display_class)
-{
-    var activeDisplay = get_current_display();
-    var subdisplays = activeDisplay.children;
-    for(var i=0;i<subdisplays.length;++i)
-    {
-        if(subdisplays[i].classList.contains(display_class))
-        {
-            return subdisplays[i];
-        }
-    }
+const examples = EXAMPLES.map(([textContent, key]) =>
+  element("button", { type: "button", textContent, onclick: () => choose(key.split(" ")) }));
+$("examples").append(...examples);
+
+PARAMETERS.forEach((p, i) => $("varied").append(new Option(p.group === "Step" ? p.name : `${p.name} (${p.group.toLowerCase()})`, i)));
+$("varied").addEventListener("change", (event) => { varied = Number(event.target.value); showStrip(); });
+
+/* Result */
+
+function showStrip() {
+  $("varied").value = varied;
+  $("strip").replaceChildren(...PARAMETERS[varied].values.map((value) => {
+    const image = imageOf(withValue(varied, value));
+    const name = element("span", { className: "name", textContent: value });
+    if (!image) return element("li", {}, element("div", { className: "none", textContent: "No result" }), name);
+
+    const chosen = value === current[varied];
+    const note = chosen ? "Chosen above" : image === imageOf(current) ? "Same result" : "";
+    const button = element("button", { type: "button", onclick: () => {
+      choose(withValue(varied, value));
+      $("strip").querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+    } },
+      element("img", { src: file(image), alt: "", width: 321, height: 481 }), name, element("span", { className: "meta", textContent: note }));
+    button.setAttribute("aria-pressed", chosen);
+    return element("li", {}, button);
+  }));
 }
 
-function load_figure()
-{
-    var relPath=build_path();
-
-    var corrected_seg_img = basePath.concat("/",relPath,"corrected-seg.png");
-    var corrected_seg = get_active_subdisplay("corrected-seg");
-    corrected_seg.children[0].setAttribute("src",corrected_seg_img);
+function show() {
+  const image = imageOf(current), others = uses.get(image) - 1;
+  $("front").src = file(image);
+  inputs.forEach((group, i) => group.forEach((input) => {
+    input.checked = input.value === current[i];
+    input.disabled = !imageOf(withValue(i, input.value));
+    input.title = input.disabled ? "No result with the other values" : "";
+  }));
+  examples.forEach((button, i) => button.setAttribute("aria-pressed", EXAMPLES[i][1] === current.join(" ")));
+  $("same").textContent = others === 0 ? "No other combination gives this result."
+    : `${others} other ${others === 1 ? "combination gives" : "combinations give"} exactly this result.`;
+  showStrip();
 }
 
-
-function select(el)
-{
-    _select(el,true);
+// The address has the chosen values, so that a result can be shared: #5,1,2,0,1,0,1,0
+function choose(values) {
+  current = values;
+  history.replaceState(null, "", "#" + current.join(","));
+  show();
 }
 
-function _select(el,load_flag)
-{
-    var list_li=el.parentElement.children;
-    for (var i=0;i<list_li.length;i++)
-    {
-        if(list_li[i].hasAttribute("type"))
-        {
-            list_li[i].className="button";
-        }
-
-    }
-    el.className="button selected";
-    if(load_flag)
-    {
-        load_figure();
-    }
-
+function route() {
+  const values = location.hash.slice(1).split(",");
+  if (imageOf(values)) current = values;
+  show();
 }
 
-function default_buttons()
-{
-    var r=document.getElementsByClassName("row")[0];
-    var l=r.children.length;
-    for(var i=0;i<l;i++)
-    {
-        var c=r.children[i];
-        if(c.hasAttribute("menu"))
-        {
-            var buttons = c.children[0].children;
-            var first = buttons[1];
-            _select(first, true);
-        }
-    }
+/* Comparison */
+
+$("cut").addEventListener("input", (event) => $("stage").style.setProperty("--cut", event.target.value + "%"));
+
+function compare() {
+  const input = $("against").querySelector(":checked");
+  const name = input.parentElement.textContent.trim();
+  $("back").src = input.value;
+  $("back").alt = name;
+  $("back-name").textContent = name;
 }
+$("against").addEventListener("change", compare);
 
-function open_src(el)
-{
-    document.location.href=el.getAttribute("src");
-}
-
-function init()
-{
-
-    basePath=window.location.toString();
-    basePath=basePath.substring(0, basePath.lastIndexOf("/") );
-
-    default_buttons();
-    load_figure();
-    document.body.style.visibility="visible";
-
-}
-
-
-window.onload=init;
+window.addEventListener("hashchange", route);
+compare();
+route();
