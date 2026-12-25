@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Graph-flow parameters · Daniel Martins Antunes</title>
-  <meta name="description" content="See how each parameter of graph-flow changes the segmentation of an image, with 3,448 combinations.">
+  <meta name="description" content="See how each parameter of graph-flow changes the segmentation of an image, with 3,456 combinations.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://danoan.github.io/content/papers/graph-flow/reports/parameter-tuning/">
   <link rel="icon" href="../../../../../assets/images/favicons/favicon.ico" sizes="any">
@@ -24,7 +24,7 @@
   <main id="main">
     <section class="opening band">
       <h1>What each <span>graph-flow</span> parameter does</h1>
-      <p>Graph-flow smooths the outline of a segmentation. Change its eight parameters and see the result on the same image, already computed for 3,448 combinations.</p>
+      <p>Graph-flow smooths the outline of a segmentation. Change its eight parameters and see the result on the same image, already computed for 3,456 combinations.</p>
     </section>
 
     <section class="explorer band" aria-label="Parameters and result">
@@ -75,7 +75,8 @@
         </div>
         <div>
           <p>Each part has its own weights. The data weights keep the outline close to the image colors, and the curvature weights make it smooth.</p>
-          <p>Some values are disabled because they have no result with the others you chose. Most often, this is because both weights of the first part would be 0.</p>
+          <p>The two weights of the first part cannot both be 0, so the page disables that choice.</p>
+          <p>The results were computed with <a href="https://github.com/danoan/graph-flow">graph-flow</a> v0.2.10.</p>
           <ul class="links">
             <li><a href="https://hal.science/hal-04421328">Pre-print</a></li>
             <li><a href="https://github.com/danoan/graph-flow">Code</a></li>
